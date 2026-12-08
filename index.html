@@ -549,21 +549,18 @@ hintText.textContent = 'Tap the card to open';
 
       fireflyContainer.appendChild(dot);
     }
-       const bgMusic = document.getElementById('bgMusic');
+     const bgMusic = document.getElementById('bgMusic');
     const musicBtn = document.getElementById('musicBtn');
 
     function startMusic() {
-      if (!bgMusic.paused) return;
+      if (!bgMusic || !bgMusic.paused) return;
       bgMusic.play().then(() => {
         musicBtn.textContent = '🔊';
       }).catch(() => {});
     }
 
-    startMusic();
-    envelope.addEventListener('click', startMusic);
-
-    musicBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
+    function toggleMusic() {
+      if (!bgMusic) return;
       if (!bgMusic.paused) {
         bgMusic.pause();
         musicBtn.textContent = '🔇';
@@ -572,7 +569,11 @@ hintText.textContent = 'Tap the card to open';
           musicBtn.textContent = '🔊';
         }).catch(() => {});
       }
-    });
+    }
+
+    startMusic();
+    envelope.addEventListener('click', startMusic);
+
 
 
 
