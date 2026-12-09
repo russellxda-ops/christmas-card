@@ -427,7 +427,7 @@
 </head>
 <body>
   <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
-  <button type="button" class="music-btn" id="musicBtn" onclick="toggleMusic()">🔇</button>
+  <button type="button" id="musicBtn" class="music-btn" aria-label="Toggle sound">🔇</button>
 
   <div class="fireflies" id="fireflies"></div>
 
@@ -549,41 +549,36 @@ hintText.textContent = 'Tap the card to open';
 
       fireflyContainer.appendChild(dot);
     }
-     const bgMusic = document.getElementById('bgMusic');
-    const musicBtn = document.getElementById('musicBtn');
-
-    function startMusic() {
-      if (!bgMusic || !bgMusic.paused) return;
-      bgMusic.play().then(() => {
-        musicBtn.textContent = '🔊';
-      }).catch(() => {});
-    }
-
-     window.toggleMusic = function() {
+        (function() {
       const audio = document.getElementById('bgMusic');
       const btn = document.getElementById('musicBtn');
-      if (!audio) return;
+      const env = document.getElementById('envelope');
 
-      if (!audio.paused) {
-        audio.pause();
-        btn.textContent = '🔇';
-      } else {
-        audio.play().then(() => {
-          btn.textContent = '🔊';
-        }).catch(() => {});
-      }
-    };
+      // Keep icon synced automatically with actual audio state
+      audio.addEventListener('play', () => { btn.textContent = '🔊'; });
+      audio.addEventListener('pause', () => { btn.textContent = '🔇'; });
 
+      // Start music when envelope is tapped
+      env.addEventListener('click', () => {
+        if (audio.paused) {
+          audio.play().catch(() => {});
+        }
+      });
 
-    startMusic();
-    envelope.addEventListener('click', startMusic);
-
-
-
+      // Toggle mute/pause on button tap (handles both touch & mouse)
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (audio.paused) {
+          audio.play().catch(() => {});
+        } else {
+          audio.pause();
+        }
+      });
+    })();
 
   </script>
 </body>
-  <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
-  <button class="music-btn" id="musicBtn" aria-label="Toggle music">🔇</button>
+
 
 </html>
