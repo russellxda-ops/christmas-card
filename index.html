@@ -559,17 +559,21 @@ hintText.textContent = 'Tap the card to open';
       }).catch(() => {});
     }
 
-    function toggleMusic() {
-      if (!bgMusic) return;
-      if (!bgMusic.paused) {
-        bgMusic.pause();
-        musicBtn.textContent = '🔇';
+     window.toggleMusic = function() {
+      const audio = document.getElementById('bgMusic');
+      const btn = document.getElementById('musicBtn');
+      if (!audio) return;
+
+      if (!audio.paused) {
+        audio.pause();
+        btn.textContent = '🔇';
       } else {
-        bgMusic.play().then(() => {
-          musicBtn.textContent = '🔊';
+        audio.play().then(() => {
+          btn.textContent = '🔊';
         }).catch(() => {});
       }
-    }
+    };
+
 
     startMusic();
     envelope.addEventListener('click', startMusic);
